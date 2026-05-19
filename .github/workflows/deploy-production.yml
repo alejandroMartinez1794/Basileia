@@ -70,26 +70,8 @@ jobs:
     environment: production
 
     steps:
-      - name: Checkout código
-        uses: actions/checkout@v5
-
-      - name: Deploy Backend a Heroku
-        uses: akhileshns/heroku-deploy@v3.13.15
-        with:
-          heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
-          heroku_app_name: ${{ secrets.HEROKU_APP_NAME }}
-          heroku_email: ${{ secrets.HEROKU_EMAIL }}
-          usedocker: true
-        continue-on-error: true
-
-      - name: Deploy Frontend a Vercel
-        working-directory: ./Frontend
+      - name: Manual deployment
         run: |
-          npm install -g vercel
-          vercel --yes --prod --token=${{ secrets.VERCEL_TOKEN }}
-        continue-on-error: true
-
-      - name: Verificar deploy
-        run: |
-          echo "✅ Deploy a producción completado (si secretos están configurados)"
-          echo "🌐 URL: ${{ secrets.PRODUCTION_URL || 'https://basileia.com' }}"
+          echo "⚠️  Production Deploy is configured for manual trigger"
+          echo "Use Vercel or Heroku dashboard directly for deployment"
+          echo "If deploying via Git: git push vercel/heroku from local"
