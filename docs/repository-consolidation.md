@@ -23,6 +23,12 @@ Fecha de inventario: 2026-12-05. Este registro describe el estado verificado tra
 3. `63db0113 style(seo): remove whitespace violations`
    - Rama: `agents/pagina-indexacion-fallida-ayuda`.
    - Separado para mantener el cambio funcional libre de ruido de formato.
+4. `ddb1ca1f ci(workflows): remove broken deploy-to-heroku`
+   - Rama: `feature/sic-compliance-full-implementation`.
+   - Elimina el workflow de despliegue automático heredado; se publicó de forma aislada.
+5. `337dc043 fix(workflows): disable auto-deployments pending secret configuration`
+   - Rama: `fix/remove-broken-workflow`.
+   - Conserva los flujos clínico y de producción como operaciones manuales; se publicó de forma aislada.
 
 ## Estado local que no debe mezclarse
 
@@ -36,10 +42,8 @@ Fecha de inventario: 2026-12-05. Este registro describe el estado verificado tra
 
 ### Ramas en cuarentena por historial de credenciales
 
-Los siguientes avances locales fueron rechazados por la protección remota porque su historial entrante incluye archivos de configuración con credenciales heredadas. No se debe usar bypass, force-push ni enlaces de desbloqueo.
+El siguiente avance local fue rechazado por la protección remota porque su historial entrante incluye archivos de configuración con credenciales heredadas. No se debe usar bypass, force-push ni enlaces de desbloqueo.
 
-- `feature/sic-compliance-full-implementation`: cinco commits locales por publicar.
-- `fix/remove-broken-workflow`: dos commits locales por publicar.
 - `main-copia-base-20260316`: un commit local por publicar.
 
 La salida segura es reconstruir ramas nuevas desde una referencia remota limpia y trasladar solo cambios revisados que no incluyan configuración local ni secretos. Las ramas originales se conservan como evidencia y respaldo hasta que esa reconstrucción esté verificada.
