@@ -1,6 +1,7 @@
 import PsychologicalPatient from '../../models/PsychologicalPatientSchema.js';
 import PsychologicalAssessment from '../../models/PsychologicalAssessmentSchema.js';
 import Alert from '../../models/AlertSchema.js';
+import { assertPatientAccess } from '../../services/clinicalAuthorization.js';
 import { createAssessment } from '../../Controllers/psychologyController.js';
 
 jest.mock('../../models/PsychologicalPatientSchema.js', () => ({
@@ -18,6 +19,10 @@ jest.mock('../../models/AlertSchema.js', () => ({
 jest.mock('../../utils/logger.js', () => ({
   __esModule: true,
   default: { error: jest.fn() },
+}));
+jest.mock('../../services/clinicalAuthorization.js', () => ({
+  assertPatientAccess: jest.fn(),
+  assertTreatmentPlanAccess: jest.fn(),
 }));
 
 const CLINICIAN_ID = '507f191e810c19729de860ea';
@@ -60,6 +65,7 @@ describe('createAssessment risk alert persistence', () => {
     });
     Alert.findOne.mockResolvedValue(null);
     Alert.create.mockResolvedValue({ _id: '507f1f77bcf86cd799439015' });
+    assertPatientAccess.mockResolvedValue({ _id: '507f1f77bcf86cd799439016' });
   });
 
   it('persists a high-risk alert when PHQ-9 item 9 is positive', async () => {

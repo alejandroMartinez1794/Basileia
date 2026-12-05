@@ -10,7 +10,7 @@ import User from '../models/UserSchema.js';
 import ClinicalLog from '../models/ClinicalLogSchema.js';
 import mongoose from 'mongoose';
 import logger from '../utils/logger.js';
-import { assertTreatmentPlanAccess } from '../services/clinicalAuthorization.js';
+import { assertPatientAccess, assertTreatmentPlanAccess } from '../services/clinicalAuthorization.js';
 
 
 const SCORABLE_INSTRUMENTS = {
@@ -327,6 +327,12 @@ export const createAssessment = async (req, res) => {
         });
       }
 
+      await assertPatientAccess({
+        req,
+        patientId,
+        action: 'create psychological assessment',
+      });
+
       const patient = await PsychologicalPatient.findOne({
         _id: patientId,
         psychologist: psychologistId,
@@ -425,6 +431,12 @@ export const getPatientAssessments = async (req, res) => {
     const { patientId } = req.params;
     const psychologistId = req.userId;
     const { testType } = req.query;
+
+    await assertPatientAccess({
+      req,
+      patientId,
+      action: 'read psychological assessments',
+    });
     
     const filter = {
       patient: patientId,
