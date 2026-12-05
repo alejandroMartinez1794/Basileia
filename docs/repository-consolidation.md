@@ -30,6 +30,22 @@ Fecha de inventario: 2026-12-05. Este registro describe el estado verificado tra
    - Rama: `fix/remove-broken-workflow`.
    - Conserva los flujos clínico y de producción como operaciones manuales; se publicó de forma aislada.
 
+### Linajes ya absorbidos por hardening
+
+Los siguientes linajes quedaron consolidados mediante merge commits explícitos. Las resoluciones mantuvieron los controles más estrictos cuando las ramas históricas eran menos seguras.
+
+- `feature/sic-compliance-full-implementation`
+- `fix/frontend-seo-build-hook`
+- `fix/p0-csrf-middleware-order`
+- `fix/p0-esm-crypto-https` — conserva validación SAN estricta con `X509Certificate`.
+- `fix/p1-protocol-log-phi-encryption`
+- `fix/p1-therapy-session-phi-encryption`
+- `fix/remove-broken-workflow` — elimina pasos automáticos de Heroku/Vercel y conserva validación clínica manual.
+- `agents/pagina-indexacion-fallida-ayuda`
+- `fix/data-integrity-no-fabricated-dob`
+- `fix/p1-psychology-assessment-authorization`
+- `fix/p1-risk-assessment-identity`
+
 ## Estado local que no debe mezclarse
 
 ### Worktrees
@@ -50,7 +66,7 @@ La salida segura es reconstruir ramas nuevas desde una referencia remota limpia 
 
 ## Ramas remotas pendientes de clasificación respecto de staging
 
-Estas ramas no están absorbidas por `origin/staging/clinical-core-hardening-20261020`; no deben borrarse ni integrarse en lote.
+Estas ramas no están absorbidas por `origin/staging/clinical-core-hardening-20261020`; requieren revisión por grupos de contrato clínico antes de integrarse. No deben borrarse ni integrarse en lote.
 
 - `origin/feat/clinical-assessment-measure-consolidated`
 - `origin/feat/clinical-assessment-measure-contract`
@@ -63,21 +79,11 @@ Estas ramas no están absorbidas por `origin/staging/clinical-core-hardening-202
 - `origin/fix/clinical-measure-provenance`
 - `origin/fix/clinical-risk-assessment-flow`
 - `origin/fix/clinical-session-treatment-plan-link`
-- `origin/fix/data-integrity-no-fabricated-dob`
 - `origin/fix/formal-risk-assessment-flow`
-- `origin/fix/frontend-seo-build-hook`
 - `origin/fix/no-fabricated-clinical-data`
-- `origin/fix/p0-csrf-middleware-order`
-- `origin/fix/p0-esm-crypto-https`
-- `origin/fix/p0-esm-crypto-protocol-log`
 - `origin/fix/p1-assessment-contract`
 - `origin/fix/p1-assessment-measure-contract`
 - `origin/fix/p1-clinical-summary-data-integrity`
-- `origin/fix/p1-protocol-log-phi-encryption`
-- `origin/fix/p1-psychology-assessment-authorization`
-- `origin/fix/p1-risk-assessment-identity`
-- `origin/fix/p1-therapy-session-phi-encryption`
-- `origin/fix/remove-broken-workflow`
 - `origin/fix/safety-plan-mass-assignment-and-localization`
 - `origin/main-copia-base-20260316`
 - `origin/wip/commit-hooks-guards`
