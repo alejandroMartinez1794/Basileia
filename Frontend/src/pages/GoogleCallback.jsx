@@ -33,7 +33,7 @@ const GoogleCallback = () => {
         });
 
         toast.success('Login con Google exitoso');
-        navigate('/home');
+        navigate('/');
       } catch (err) {
         toast.error('Error al procesar la autenticación con Google');
         navigate('/login');

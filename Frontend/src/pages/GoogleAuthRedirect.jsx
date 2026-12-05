@@ -42,7 +42,7 @@ const GoogleAuthRedirect = () => {
         } else if (parsedUser.role === 'doctor' || parsedUser.role === 'admin') {
           window.location.href = '/doctors/profile/me';
         } else {
-          window.location.href = '/home';
+          window.location.href = '/';
         }
 
       } catch (err) {

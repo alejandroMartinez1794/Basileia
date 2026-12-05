@@ -36,7 +36,7 @@ export default function CuidadoresPage() {
             '@context': 'https://schema.org',
             '@type': 'MedicalOrganization',
             name: 'Basileia',
-            url: 'https://basileia.tech',
+            url: 'https://www.basileia.tech',
           },
           FAQ,
         ]}
@@ -71,3 +71,4 @@ export default function CuidadoresPage() {
     </>
   );
 }
+

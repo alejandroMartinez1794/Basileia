@@ -69,7 +69,7 @@ export type ClinicalOrganizationProfile = {
   sameAs?: string[];
 };
 
-const PUBLIC_SITE_URL = import.meta.env.VITE_PUBLIC_SITE_URL || 'https://basileia.tech';
+const PUBLIC_SITE_URL = import.meta.env.VITE_PUBLIC_SITE_URL || 'https://www.basileia.tech';
 
 export const PUBLIC_CLINICAL_ORGANIZATION: ClinicalOrganizationProfile = {
   name: 'Basileia',

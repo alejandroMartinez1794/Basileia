@@ -15,11 +15,11 @@ export const handleQuickAction = (action, navigate, user) => {
       return true;
     },
     'Ver servicios': () => {
-      navigate('/services');
+      navigate('/servicios');
       return true;
     },
     'Información de servicios': () => {
-      navigate('/services');
+      navigate('/servicios');
       return true;
     },
     'Hacer evaluación': () => {
@@ -45,27 +45,27 @@ export const handleQuickAction = (action, navigate, user) => {
         return true;
     },
     'Nuestros Servicios': () => {
-      navigate('/services');
+      navigate('/servicios');
       return true;
     },
     'Ir a Servicios': () => {
-        navigate('/services');
+        navigate('/servicios');
         return true;
     },
     'Sobre Basileia': () => {
-       navigate('/home'); 
+       navigate('/'); 
        return true;
     },
     'Ir a Sobre Nosotros': () => {
-        navigate('/home'); 
+        navigate('/'); 
         return true;
      },
     'Dudas Frecuentes': () => {
-        navigate('/home'); 
+        navigate('/'); 
         return true;
     },
     'Ver Preguntas Frecuentes': () => {
-        navigate('/home'); 
+        navigate('/'); 
         return true;
     },
     'Registrarme': () => {

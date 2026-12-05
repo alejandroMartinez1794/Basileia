@@ -6,5 +6,5 @@ const DASHBOARD_ROUTES = {
 
 export const getDashboardPath = (role) => {
   const normalized = role?.toLowerCase?.() || '';
-  return DASHBOARD_ROUTES[normalized] || '/home';
+  return DASHBOARD_ROUTES[normalized] || '/';
 };

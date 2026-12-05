@@ -36,7 +36,7 @@ export default function EnfermedadesCronicasPage() {
             '@context': 'https://schema.org',
             '@type': 'MedicalOrganization',
             name: 'Basileia',
-            url: 'https://basileia.tech',
+            url: 'https://www.basileia.tech',
             medicalSpecialty: ['Psychology', 'PalliativeCare', 'Psycho-oncology'],
           },
           FAQ,
@@ -117,3 +117,4 @@ export default function EnfermedadesCronicasPage() {
     </>
   );
 }
+
