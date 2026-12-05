@@ -4,14 +4,14 @@ const BackButton = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const isHome = location.pathname === '/' || location.pathname === '/home';
+  const isHome = location.pathname === '/';
   if (isHome) return null;
 
   const goBack = () => {
     if (window.history.length > 1) {
       navigate(-1);
     } else {
-      navigate('/home');
+      navigate('/');
     }
   };
 

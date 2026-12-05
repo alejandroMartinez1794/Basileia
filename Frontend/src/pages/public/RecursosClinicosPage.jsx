@@ -25,7 +25,7 @@ export default function RecursosClinicosPage() {
           buildMedicalOrganizationSchema(PUBLIC_CLINICAL_ORGANIZATION),
           buildWebSiteSchema({
             name: 'Basileia',
-            url: 'https://basileia.tech',
+            url: 'https://www.basileia.tech',
             description: 'Centro público de recursos clínicos y telepsicología en Colombia.',
           }),
           recursosFaq,

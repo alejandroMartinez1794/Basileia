@@ -8,11 +8,11 @@
       "has": [
         {
           "type": "host",
-          "value": "www.basileia.tech"
+          "value": "basileia.tech"
         }
       ],
       "headers": {
-        "Location": "https://basileia.tech/$1"
+        "Location": "https://www.basileia.tech/$1"
       },
       "status": 308
     },
@@ -25,5 +25,4 @@
     }
   ]
 }
-
 

@@ -7,8 +7,8 @@ import { BASE_URL } from '../../config';
 import logoHeader from '../../assets/images/basileia_logo_header.png';
 
 const navLinks = [
-  { path: '/home', display: 'Inicio' },
-  { path: '/services', display: 'Servicios' },
+  { path: '/', display: 'Inicio' },
+  { path: '/servicios', display: 'Servicios' },
   { path: '/contact', display: 'Contacto' },
   { path: '/testimonios', display: 'Testimonios' },
 ];
@@ -102,8 +102,8 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex flex-col justify-center py-2 h-full">
-            <Link 
-              to="/home" 
+            <Link
+              to="/"
               className="block flex items-center h-full"
             >
               <img

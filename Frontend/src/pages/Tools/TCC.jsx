@@ -7,9 +7,8 @@ const TccToolsPage = () => {
     <>
       <ClinicalSeoHead
         title="Herramientas de Terapia Cognitivo-Conductual | Basileia"
-        description="Herramientas psicoeducativas de TCC para uso responsable. Esta página se mantiene no indexable por contener recursos clínicos sensibles."
+        description="Herramientas psicoeducativas de TCC para uso responsable, con contenido informativo y orientación clínica clara."
         canonicalPath="/herramientas-tcc"
-        noIndex
       />
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="max-w-4xl mx-auto px-4">

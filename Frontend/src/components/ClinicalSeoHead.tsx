@@ -13,10 +13,11 @@ type ClinicalSeoHeadProps = {
   ogType?: 'website' | 'article';
 };
 
-const PROTECTED_SEGMENT_REGEX = /(dashboard|clinical|auth|api|tools|psychology|users\/profile|doctors\/profile)/i;
+const PROTECTED_SEGMENT_REGEX =
+  /(?:^|\/)(?:dashboard|clinical|auth|api|tools|psychology)(?:\/|$)|(?:^|\/)(?:users|doctors)\/profile(?:\/|$)/i;
 
 const DEFAULT_DESCRIPTION = 'Basileia ofrece telepsicología clínica con acceso público responsable, transparencia y protección estricta de datos sensibles.';
-const DEFAULT_SITE_URL = 'https://basileia.tech';
+const DEFAULT_SITE_URL = 'https://www.basileia.tech';
 
 function getOrigin(): string {
   if (typeof window !== 'undefined' && window.location?.origin) {

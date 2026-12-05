@@ -26,11 +26,11 @@ const socialLinks = [
 
 const quickLinks01 = [
     {
-        path: "/home",
+        path: "/",
         display: "Inicio",
     },
     {
-        path: "/services",
+        path: "/servicios",
         display: "Servicios",
     },
 ]

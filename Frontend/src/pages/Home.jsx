@@ -38,7 +38,7 @@ const Home = () => {
                     buildMedicalOrganizationSchema(PUBLIC_CLINICAL_ORGANIZATION),
                     buildWebSiteSchema({
                         name: 'Basileia',
-                        url: 'https://basileia.tech',
+                        url: 'https://www.basileia.tech',
                         description: 'Telepsicología clínica en Colombia con recursos públicos, crisis y acompañamiento responsable.',
                         publisher: buildMedicalOrganizationSchema(PUBLIC_CLINICAL_ORGANIZATION),
                     }),

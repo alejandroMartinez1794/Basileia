@@ -13,4 +13,4 @@ Disallow: /register
 Disallow: /tools/
 Disallow: /users/profile/
 
-Sitemap: https://basileia.tech/sitemap.xml
+Sitemap: https://www.basileia.tech/sitemap.xml

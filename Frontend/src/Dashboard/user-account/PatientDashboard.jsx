@@ -203,7 +203,7 @@ const PatientDashboard = ({ userData, bookingsCount = 0, onUserDataUpdate }) => 
     {
       title: 'Agenda terapéutica',
       description: 'Lista de temas, señales y victorias para la próxima sesión.',
-      to: '/services',
+      to: '/servicios',
       icon: HiOutlineCalendar,
       pill: '5 min',
     },
@@ -558,7 +558,7 @@ const PatientDashboard = ({ userData, bookingsCount = 0, onUserDataUpdate }) => 
                 : 'Escoge una fecha para sostener el ritmo terapéutico.'}
             </p>
             <Link
-              to="/services"
+              to="/servicios"
               className="mt-4 inline-flex items-center justify-center rounded-2xl bg-white/90 px-4 py-2 text-sm font-semibold text-[#1b1c3b] shadow hover:bg-white"
             >
               Preparar próxima sesión
