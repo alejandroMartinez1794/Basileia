@@ -2,9 +2,6 @@ name: Clinical Deploy
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
   validate:
@@ -13,7 +10,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate deployment gate
+      - name: Manual clinical validation
         run: |
           set -euo pipefail
           bash scripts/verify-pr11.sh
