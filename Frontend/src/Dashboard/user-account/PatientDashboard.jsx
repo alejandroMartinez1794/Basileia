@@ -1029,4 +1029,3 @@ const PatientDashboard = ({ userData, bookingsCount = 0, onUserDataUpdate }) => 
 };
 
 export default PatientDashboard;
-

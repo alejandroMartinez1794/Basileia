@@ -53,19 +53,19 @@ export const handleQuickAction = (action, navigate, user) => {
         return true;
     },
     'Sobre Basileia': () => {
-       navigate('/'); 
+       navigate('/');
        return true;
     },
     'Ir a Sobre Nosotros': () => {
-        navigate('/'); 
+        navigate('/');
         return true;
      },
     'Dudas Frecuentes': () => {
-        navigate('/'); 
+        navigate('/');
         return true;
     },
     'Ver Preguntas Frecuentes': () => {
-        navigate('/'); 
+        navigate('/');
         return true;
     },
     'Registrarme': () => {

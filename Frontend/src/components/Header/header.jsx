@@ -102,8 +102,8 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex flex-col justify-center py-2 h-full">
-            <Link 
-              to="/" 
+            <Link
+              to="/"
               className="block flex items-center h-full"
             >
               <img
