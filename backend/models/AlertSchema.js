@@ -7,6 +7,7 @@ const AlertSchema = new mongoose.Schema({
   type: { type: String, enum: ['suicide_risk', 'high_depression', 'worsening_trend', 'other'], required: true },
   severity: { type: String, enum: ['low', 'moderate', 'high', 'critical'], default: 'moderate' },
   relatedMeasureId: { type: mongoose.Schema.Types.ObjectId, ref: 'Measure' },
+  relatedAssessmentId: { type: mongoose.Schema.Types.ObjectId, ref: 'PsychologicalAssessment' },
   mitigation: {
     emergencyContact: String,
     safetyPlan: String,

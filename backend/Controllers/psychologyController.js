@@ -2,6 +2,7 @@
 import PsychologicalPatient from '../models/PsychologicalPatientSchema.js';
 import TherapySession from '../models/TherapySessionSchema.js';
 import PsychologicalAssessment from '../models/PsychologicalAssessmentSchema.js';
+import Alert from '../models/AlertSchema.js';
 import TreatmentPlan from '../models/TreatmentPlanSchema.js';
 import PsychologicalClinicalHistory from '../models/PsychologicalClinicalHistorySchema.js';
 import Booking from '../models/BookingSchema.js';
@@ -96,6 +97,26 @@ const calculateAssessmentSeverity = (testType, total) => {
     return 'minimal';
   }
   return undefined;
+};
+
+const createAssessmentRiskAlert = async (assessment) => {
+  const activeAlert = await Alert.findOne({
+    patient: assessment.patient,
+    clinician: assessment.psychologist,
+    type: 'suicide_risk',
+    resolved: false,
+  });
+
+  if (activeAlert) return activeAlert;
+
+  return Alert.create({
+    patient: assessment.patient,
+    clinician: assessment.psychologist,
+    type: 'suicide_risk',
+    severity: 'high',
+    relatedAssessmentId: assessment._id,
+    notes: 'Indicador positivo de ideación suicida. Requiere evaluación clínica inmediata del riesgo.',
+  });
 };
 
 // ============ PACIENTES ============
@@ -380,6 +401,10 @@ export const createAssessment = async (req, res) => {
     }
 
     const newAssessment = await PsychologicalAssessment.create(assessmentData);
+
+    if (assessmentData.riskAlert?.flagged) {
+      await createAssessmentRiskAlert(newAssessment);
+    }
 
     return res.status(201).json({
       success: true,
